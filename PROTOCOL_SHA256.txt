@@ -12,3 +12,4 @@ ab9302622cad70adc9c70b519d27afc530ec3439f6d35cabbce149f5262f95c0  /Users/macmini
 1a29653c517b78826f0838546de7394775d740f80bf98c45df73bb5f043e5bfb  /Users/macmini/Downloads/rider-airway-audit/code/run_inference.py
 9fda46d1a2971f979eb716ebf866fbda810bc4a9e2041564f9c9122269dd925a  /Users/macmini/Downloads/rider-airway-audit/code/run_reg_parallel.py
 3845522a935cf07a1f1974e45784d51c641ffee8f884a0466837af7d0909f255  /Users/macmini/Downloads/rider-airway-audit/code/tree_world.py
+d8c3dafc178ca5bdc80161381c3d20bf9dfee631fd943d2d14192e702405561c  /Users/macmini/Downloads/rider-airway-audit/PROTOCOL_AMENDMENT_2_2026-12-17.md
