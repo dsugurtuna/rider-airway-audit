@@ -1,0 +1,2 @@
+65f186bc6baeeb2ac7f7ceaf6288e4176118034b4f012391f21235268712df54  /Users/macmini/Downloads/rider-airway-audit/PROTOCOL_LOCKED_2026-12-17.md
+aa9b515e62d5cafd97b353dab38175e520ff6d9ed3bff78a111a94feedde5dab  /Users/macmini/Downloads/rider-airway-audit/manifest_26patients.json
