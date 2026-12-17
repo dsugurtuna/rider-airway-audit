@@ -1,2 +1,14 @@
 65f186bc6baeeb2ac7f7ceaf6288e4176118034b4f012391f21235268712df54  /Users/macmini/Downloads/rider-airway-audit/PROTOCOL_LOCKED_2026-12-17.md
 aa9b515e62d5cafd97b353dab38175e520ff6d9ed3bff78a111a94feedde5dab  /Users/macmini/Downloads/rider-airway-audit/manifest_26patients.json
+d42f6d72c1b3ea54c663865e718d91ef7ddc7035a03f1d28ed29914ce4e6b94f  /Users/macmini/Downloads/rider-airway-audit/PROTOCOL_AMENDMENT_1_2026-12-17.md
+6b382c9aea70c7b0653b9e3c5af4318c64d60a6ee1d5a6b19e5856806c97e44a  /Users/macmini/Downloads/rider-airway-audit/code/audit_pilot_details.py
+2a2e0d7aed02dd3d6821e48223ffa9cefae05502f13e42274ae76364921e360a  /Users/macmini/Downloads/rider-airway-audit/code/build_manifest.py
+22210d1796b1822544a6ebea80443cc4c7b9f39e290778f48c3c8035a2f68873  /Users/macmini/Downloads/rider-airway-audit/code/control_common_grid.py
+313d131e5b54ebaf32cb3ff6055c3f0c97bb23b9d088f9d2148b9ad793d7e706  /Users/macmini/Downloads/rider-airway-audit/code/download_pilot.py
+2c386089ff14218e535b76c8a61d7b84c234fc6c543ca641bbf29f5f850f05fa  /Users/macmini/Downloads/rider-airway-audit/code/make_pilot_report.py
+079ecbe94775411be72fba7b02d5ff2a68b15e04cec5ffa1587253c430adce82  /Users/macmini/Downloads/rider-airway-audit/code/measure_a.py
+41a08751969dafe1ac7b3bc4c1d7f7d870b125e1e765e5fa1f9fe5bc0569548a  /Users/macmini/Downloads/rider-airway-audit/code/measure_b.py
+ab9302622cad70adc9c70b519d27afc530ec3439f6d35cabbce149f5262f95c0  /Users/macmini/Downloads/rider-airway-audit/code/measure_c.py
+1a29653c517b78826f0838546de7394775d740f80bf98c45df73bb5f043e5bfb  /Users/macmini/Downloads/rider-airway-audit/code/run_inference.py
+9fda46d1a2971f979eb716ebf866fbda810bc4a9e2041564f9c9122269dd925a  /Users/macmini/Downloads/rider-airway-audit/code/run_reg_parallel.py
+3845522a935cf07a1f1974e45784d51c641ffee8f884a0466837af7d0909f255  /Users/macmini/Downloads/rider-airway-audit/code/tree_world.py
