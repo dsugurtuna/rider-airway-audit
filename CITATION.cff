@@ -6,6 +6,7 @@ authors:
   - family-names: Tuna
     given-names: Ugur
 version: 1.0.0
+doi: 10.5281/zenodo.25367789
 date-released: "2026-12-18"
 license: MIT
 repository-code: "https://github.com/dsugurtuna/rider-airway-audit"

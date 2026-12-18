@@ -1,5 +1,7 @@
 # Same lungs, different trees
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25367789.svg)](https://doi.org/10.5281/zenodo.25367789)
+
 Scan the same person twice on the same day. Does an AI model trace the same airway tree inside their lungs? And what happens when the scan is saved with thicker slices?
 
 I tested this on 26 people from a public lung CT collection. Each person was scanned twice, about eight minutes apart. Each scan was rebuilt six ways: three slice thicknesses (1.25, 2.5 and 5 mm) and two image filters, one sharp and one soft. That makes 312 scans. I ran the same public airway model on every one of them and measured how much airway it found inside the lungs.
@@ -171,5 +173,7 @@ I ran the scripts in this order:
 - nnU-Net: Isensee F, et al. Nature Methods, 2021. [doi:10.1038/s41592-020-01008-z](https://doi.org/10.1038/s41592-020-01008-z)
 - Skeleton Recall loss: Kirchhoff Y, et al. ECCV 2024. [arXiv:2404.03010](https://arxiv.org/abs/2404.03010)
 - Thillai M, et al. American Journal of Respiratory and Critical Care Medicine, 2024. [doi:10.1164/rccm.202311-2185OC](https://doi.org/10.1164/rccm.202311-2185OC)
+
+To cite this work, use the Zenodo archive: [doi:10.5281/zenodo.25367789](https://doi.org/10.5281/zenodo.25367789). GitHub's "Cite this repository" button gives the same details.
 
 The code is MIT licensed. The result tables come from RIDER Lung CT (CC BY 4.0), so please credit the collection if you use them. No scan images are stored here.
