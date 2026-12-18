@@ -58,6 +58,14 @@ Where the alignment did pass, about 90% of the small branches (under 2 mm) turne
 
 I set up the alignment on three pilot people first, so the repeat-scan verdict uses only the other 23. The pilot three are reported on their own.
 
+## One more thing, found after the rules were locked
+
+While writing this up, I tried one simple fix for the breathing problem: divide the airway number by the lung volume of the same scan. It roughly halves the noise between the two same-day scans. For airway length, the repeatability number drops from 19% to 8%. For airway volume, it drops from 14% to 9%. Dividing by lung size alone (the cube root of the volume, which is all that pure stretching would need) only brings length down to 14%.
+
+That puts airway length below my 12% line for stable. But I found this after locking the rules, so it does not change the verdict. Treat it as a lead to test on new scans, not as a result.
+
+![Dividing by lung volume halves the breathing noise](figures/fig5_lung_volume_fix.png)
+
 ## Why this matters
 
 Routine scans are not all alike. In one large lung fibrosis study, slice thickness ranged from 0.5 to 5 mm and breathing was not spirometry controlled ([Thillai et al., 2024](https://doi.org/10.1164/rccm.202311-2185OC)). Airway measures from scans like these are used to track lung disease.
@@ -67,7 +75,7 @@ Picture a first scan at 1.25 mm and a follow-up at 2.5 mm. On paper, the airway 
 Three habits help:
 
 - Compare scans that have the same slice thickness.
-- Report lung volume next to every airway number.
+- Report lung volume next to every airway number, or divide by it.
 - Report airway length or branch count, not just volume.
 
 If you can't match the slice thickness, simulate it. Averaging thin slices is cheap, and here it predicted the real loss well.
@@ -103,7 +111,7 @@ Two details for anyone who works with CT:
 | `results_full/` | Result tables for all 26 people |
 | `results_pilot/control_common_grid/` | The resampling comparison on the pilot |
 | `data_full/*.json`, `data_full/*.jsonl` | Download checks and model run logs |
-| `figures/` | The figures above |
+| `figures/` | The figures above, made by `code/make_readme_figures.py` |
 
 In the tables, measurement A is the six rebuilds of one scan, B is the repeat scan, and C is the simulation.
 

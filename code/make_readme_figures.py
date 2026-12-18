@@ -220,6 +220,45 @@ def fig4_what_moves_it():
     plt.close(fig)
 
 
+def fig5_lung_volume_fix():
+    """Exploratory, found after the protocol was locked: divide by lung volume and compare repeatability."""
+    b = pd.read_csv(RES / "measure_b" / "b_alignment_free_totals_26.csv")
+    v1, v2 = b.lung_vol1_L * 1000, b.lung_vol2_L * 1000
+
+    def rc(a1, a2):
+        sw = np.sqrt(np.mean((a2 - a1) ** 2) / 2)
+        return 1.96 * np.sqrt(2) * sw / np.median((a1 + a2) / 2) * 100
+
+    L1, L2, U1, U2 = b.intra_len1_mm, b.intra_len2_mm, b.lumen1_ml, b.lumen2_ml
+    rows = [
+        ("Airway length", rc(L1, L2), BLUE),
+        ("Airway length \u00f7 lung size (cube root of lung volume)", rc(L1 / v1 ** (1 / 3), L2 / v2 ** (1 / 3)), BLUE),
+        ("Airway length \u00f7 lung volume", rc(L1 / v1, L2 / v2), BLUE_DARK),
+        ("Airway volume", rc(U1, U2), ORANGE),
+        ("Airway volume \u00f7 lung volume", rc(U1 / v1, U2 / v2), "#c4501a"),
+    ]
+    fig, ax = plt.subplots(figsize=(10, 5.0))
+    fig.subplots_adjust(left=0.42, right=0.95, top=0.76, bottom=0.14)
+    ys = [5.2, 4.2, 3.2, 1.6, 0.6]
+    for (name, val, color), y in zip(rows, ys):
+        ax.barh(y, val, height=0.5, color=color, zorder=2)
+        ax.text(val - 0.3, y, f"{val:.1f}%", va="center", ha="right", fontsize=10, color="white", fontweight="bold", zorder=3)
+        ax.text(-0.6, y, name, va="center", ha="right", fontsize=10, color=INK)
+    for x, lab in [(12, "my stable line (12%)"), (20, "my unstable line (20%)")]:
+        ax.axvline(x, ymax=0.9, color="#9c9c9c", linewidth=1, zorder=1)
+        ax.text(x + 0.2, 5.95, lab, ha="left", va="center", fontsize=9, color=INK2)
+    ax.set_yticks([])
+    ax.set_xlim(0, 24)
+    ax.set_ylim(0, 6.5)
+    ax.set_xlabel("Repeatability coefficient between the two same-day scans (% of the median)")
+    tidy(ax, grid_axis="x")
+    ax.spines["left"].set_visible(False)
+    titles(fig, "Divide by lung volume and the breathing noise halves",
+           "26 people, two scans each. Found after the rules were locked, so treat it as a lead, not a result.", y=0.985)
+    fig.savefig(OUT / "fig5_lung_volume_fix.png", dpi=160)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     patient = sys.argv[1] if len(sys.argv) > 1 else "RIDER-1500037140"
     acq_n = int(sys.argv[2]) if len(sys.argv) > 2 else 1
@@ -227,4 +266,5 @@ if __name__ == "__main__":
     fig2_volume_hides_it()
     fig3_breath()
     fig4_what_moves_it()
+    fig5_lung_volume_fix()
     print("figures written to", OUT)
