@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
-title: "Same lungs, different trees: a pre-registered audit of AI airway measurements on same-day repeat chest CT"
+title: "Same lungs, different trees: an audit of AI airway measurements on same-day repeat chest CT"
 authors:
   - family-names: Tuna
     given-names: Ugur
-version: 1.0.0
+version: 1.0.1
 doi: 10.5281/zenodo.25367789
 date-released: "2026-12-18"
 license: MIT
@@ -13,8 +13,8 @@ repository-code: "https://github.com/dsugurtuna/rider-airway-audit"
 abstract: >-
   An open AI airway model (TotalSegmentator, nnU-Net) was run on 26 people
   from RIDER Lung CT, each scanned twice on the same day and rebuilt at three
-  slice thicknesses and two kernels (312 scans), under a protocol locked before
-  any download. Thicker slices hide about a quarter of the airway tree, airway
+  slice thicknesses and two kernels (312 scans), under a protocol locked in
+  advance. Thicker slices hide about a quarter of the airway tree, airway
   volume hardly changes, the kernel barely matters, and breath depth drives
   most of the change between repeat scans.
 keywords:
@@ -23,7 +23,7 @@ keywords:
   - nnU-Net
   - TotalSegmentator
   - reproducibility
-  - pre-registration
+  - pre-specified protocol
   - RIDER Lung CT
 references:
   - type: data

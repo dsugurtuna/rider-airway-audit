@@ -34,7 +34,7 @@ Switching between the sharp and the soft filter changed the airway length by a m
 
 People did not always take the same breath for the two scans. When their lungs held about the same air (within 5%), the airway length changed by a median of 3.5%. When the air differed by 5 to 15%, it changed by 13%.
 
-A 10% deeper breath showed about 12% more airway. If the lung simply stretched, you would expect about 3%. My best guess is that a deeper breath widens small airways just enough to bring more of them into view. Differences in breath explain about two thirds of the change between the two scans.
+A 10% deeper breath showed about 12% more airway. If the lung simply stretched, you would expect about 3%. My best guess is that a deeper breath widens small airways just enough to bring more of them into view. Earlier work backs this up: a deeper breath widens the airways, and the small ones most ([Petersen et al., 2014](https://doi.org/10.1007/s00330-014-3261-3)). Differences in breath explain about two thirds of the change between the two scans.
 
 ![A deeper breath shows more airway](figures/fig3_breath.png)
 
@@ -48,13 +48,15 @@ Put side by side, the causes look like this:
 
 ## The verdict, by my own rules
 
-I wrote down every rule and threshold before I downloaded a single scan, and locked the files with hashes. Nothing was tuned after seeing the results.
+I wrote down every rule and threshold before I downloaded the scans for this study, and locked the files with hashes. Nothing was tuned after seeing the results.
+
+Two honest notes. The lock lives in this repo's history, and the repo only went public on 18 December, after the analysis. So this is a locked protocol, not a public pre-registration. And I had measured five of these 26 people once before, in an earlier pilot that I withdrew. Its code is in [delta-read](https://github.com/dsugurtuna/delta-read).
 
 Under those rules, slice thickness came out as sensitive. The 26% loss is well past my 15% line.
 
 The repeat scans came out as inconclusive. To compare branches between two scans, I first had to line the scans up. My check on that alignment was strict, and only 11 of 22 people passed it. I had asked for at least 15. (One more person was set aside by the rules because their breath differed by more than 15%.) So the formal outcome is inconclusive, and I am leaving it that way.
 
-It is a close call, too. My repeatability number for airway length came out at 19.3%, just under my 20% line for unstable. Leave out the three people whose files needed repair (more on that below), and it becomes 20.3%. Breathing explains why it sits on the edge. With the same breath, this number is 11%. With a different breath, it is 29%.
+It is a close call, too. My repeatability number for airway length came out at 19.3%, just under my 20% line for unstable. Leave out the three people whose files needed repair (more on that below), and it becomes 20.3%. Count the one person whose breath differed by more than 15%, and it is 21.5%. Breathing explains why it sits on the edge. With the same breath, this number is 11%. With a different breath, it is 29%.
 
 Where the alignment did pass, about 90% of the small branches (under 2 mm) turned up again in the second scan. By chance you would expect about 1%.
 
@@ -105,7 +107,7 @@ Two details for anyone who works with CT:
 
 | Path | What it is |
 | --- | --- |
-| `PROTOCOL_LOCKED_2026-12-17.md` | The rules, written before any download |
+| `PROTOCOL_LOCKED_2026-12-17.md` | The rules, written before this study's downloads |
 | `PROTOCOL_AMENDMENT_1` to `3` | Three changes, each locked before the step it covers |
 | `PROTOCOL_SHA256.txt` | Hashes of the protocol, manifest and scripts at lock time |
 | `manifest_26patients.json` | The exact 312 series used |
