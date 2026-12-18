@@ -1,0 +1,164 @@
+{
+  "primary_cohort": "unseen23 (Amendment 1 Sec 2b)",
+  "B_durum": "SONU\u00c7SUZ",
+  "B_reason": "n(unseen23 B_temiz & both_gates_ok) = 11 < 15",
+  "unseen23_counts": {
+    "total": 23,
+    "B_temiz": 22,
+    "B_nefes": 1,
+    "B_temiz_gate_pass": 11,
+    "B_temiz_gate_fail_alt_sinir": 11,
+    "gate_fail_pct_among_B_temiz": 50.0
+  },
+  "unseen23_B_temiz_gate_pass_stats": {
+    "sym_lt2_median_pct": 90.13,
+    "sym_lt2_min_pct": 86.72,
+    "sym_lt2_max_pct": 94.35,
+    "excess_median_pp": 89.17
+  },
+  "unseen23_alt_sinir_gate_fail_stats": {
+    "n": 11,
+    "patients": [
+      "RIDER-1225316081",
+      "RIDER-1344011628",
+      "RIDER-1346917136",
+      "RIDER-1500037140",
+      "RIDER-1532432635",
+      "RIDER-1867199702",
+      "RIDER-2016615262",
+      "RIDER-3023568408",
+      "RIDER-3160137230",
+      "RIDER-5195703382",
+      "RIDER-6324870494"
+    ],
+    "sym_lt2_median_pct": 87.71
+  },
+  "pilot3_separate": {
+    "n_gate_pass": 3,
+    "n_gate_fail_alt_sinir": 0,
+    "pass_sym_lt2_pct": [
+      94.25,
+      90.75,
+      91.11
+    ],
+    "fail_alt_sinir_sym_lt2_pct": []
+  },
+  "jacobian_max_lung_le0_vox": 0,
+  "rc_summary": {
+    "unseen23_all": {
+      "intra_len_mm": {
+        "n": 23,
+        "sw": 271.1474,
+        "rc": 751.5823,
+        "median": 3492.16,
+        "rc_pct": 21.52
+      },
+      "n_intra": {
+        "n": 23,
+        "sw": 16.061,
+        "rc": 44.5189,
+        "median": 244.0,
+        "rc_pct": 18.25
+      },
+      "lumen_ml": {
+        "n": 23,
+        "sw": 3.116,
+        "rc": 8.637,
+        "median": 56.788,
+        "rc_pct": 15.21
+      }
+    },
+    "unseen23_B_temiz": {
+      "intra_len_mm": {
+        "n": 22,
+        "sw": 256.7673,
+        "rc": 711.7226,
+        "median": 3689.775,
+        "rc_pct": 19.29
+      },
+      "n_intra": {
+        "n": 22,
+        "sw": 15.6016,
+        "rc": 43.2454,
+        "median": 260.5,
+        "rc_pct": 16.6
+      },
+      "lumen_ml": {
+        "n": 22,
+        "sw": 2.8784,
+        "rc": 7.9784,
+        "median": 56.7652,
+        "rc_pct": 14.06
+      }
+    },
+    "pilot3_separate": {
+      "intra_len_mm": {
+        "n": 3,
+        "sw": 30.5931,
+        "rc": 84.7997,
+        "median": 4733.645,
+        "rc_pct": 1.79
+      },
+      "n_intra": {
+        "n": 3,
+        "sw": 5.73,
+        "rc": 15.8829,
+        "median": 375.0,
+        "rc_pct": 4.24
+      },
+      "lumen_ml": {
+        "n": 3,
+        "sw": 1.108,
+        "rc": 3.0713,
+        "median": 62.8575,
+        "rc_pct": 4.89
+      }
+    },
+    "all26_sensitivity": {
+      "intra_len_mm": {
+        "n": 26,
+        "sw": 255.2366,
+        "rc": 707.4798,
+        "median": 3741.04,
+        "rc_pct": 18.91
+      },
+      "n_intra": {
+        "n": 26,
+        "sw": 15.2309,
+        "rc": 42.2179,
+        "median": 262.25,
+        "rc_pct": 16.1
+      },
+      "lumen_ml": {
+        "n": 26,
+        "sw": 2.9547,
+        "rc": 8.1901,
+        "median": 57.9012,
+        "rc_pct": 14.15
+      }
+    },
+    "all26_B_temiz_sensitivity": {
+      "intra_len_mm": {
+        "n": 25,
+        "sw": 241.1021,
+        "rc": 668.3009,
+        "median": 3887.39,
+        "rc_pct": 17.19
+      },
+      "n_intra": {
+        "n": 25,
+        "sw": 14.7696,
+        "rc": 40.9391,
+        "median": 277.0,
+        "rc_pct": 14.78
+      },
+      "lumen_ml": {
+        "n": 25,
+        "sw": 2.7273,
+        "rc": 7.5597,
+        "median": 58.3505,
+        "rc_pct": 12.96
+      }
+    }
+  }
+}

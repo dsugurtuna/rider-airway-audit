@@ -1,8 +1,22 @@
-data_pilot/
-results_pilot/
 __pycache__/
 *.pyc
 .DS_Store
+totalseg_home/
+*.xlsx
 
-data_full/
-results_full/
+# Scans and masks stay local. Only small logs and checks are kept.
+data_pilot/
+data_full/*
+!data_full/*.json
+!data_full/*.jsonl
+
+# Results: keep the tables, drop caches, transforms and the long generated report.
+results_full/measure_b/cache/
+results_full/measure_b/acq1_trees/
+results_full/measure_b/transforms/
+results_full/FINAL_REPORT_26PATIENTS.md
+results_pilot/*
+!results_pilot/control_common_grid/
+results_pilot/control_common_grid/*
+!results_pilot/control_common_grid/*.csv
+!results_pilot/control_common_grid/*.jsonl

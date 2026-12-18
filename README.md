@@ -1,0 +1,167 @@
+# Same lungs, different trees
+
+Scan the same person twice on the same day. Does an AI model trace the same airway tree inside their lungs? And what happens when the scan is saved with thicker slices?
+
+I tested this on 26 people from a public lung CT collection. Each person was scanned twice, about eight minutes apart. Each scan was rebuilt six ways: three slice thicknesses (1.25, 2.5 and 5 mm) and two image filters, one sharp and one soft. That makes 312 scans. I ran the same public airway model on every one of them and measured how much airway it found inside the lungs.
+
+The short answer: thick slices hide about a quarter of the tree, and breathing moves a good part of what is left.
+
+![The same airway tree at three slice thicknesses](figures/fig1_three_trees.png)
+
+## What I found
+
+### 1. Thicker slices hide the small airways
+
+Going from 1.25 mm to 2.5 mm slices, the model found 26% less airway inside the lungs (median). It happened in 22 of the 23 people whose scans covered the same area. At 5 mm, 74% of it was gone.
+
+### 2. Airway volume won't warn you
+
+Over the same step to 2.5 mm, airway volume fell by only 2.5%. The big airways hold most of the volume, and they are still there. The loss sits in the small branches. So a volume number can look fine while the tree is shrinking.
+
+![Volume barely moves while length falls](figures/fig2_volume_vs_length.png)
+
+### 3. Thick slices lose branches. They don't invent them.
+
+Of the small branches (under 2.5 mm wide) that the model found on 2.5 mm slices, 98% were also there on 1.25 mm slices. The other way round, only 76% made it. Thicker slices take branches away. They don't add new ones.
+
+### 4. The image filter barely matters
+
+Switching between the sharp and the soft filter changed the airway length by a median of 2.4%. About 97% of the small branches matched.
+
+### 5. Breathing matters more than you would think
+
+People did not always take the same breath for the two scans. When their lungs held about the same air (within 5%), the airway length changed by a median of 3.5%. When the air differed by 5 to 15%, it changed by 13%.
+
+A 10% deeper breath showed about 12% more airway. If the lung simply stretched, you would expect about 3%. My best guess is that a deeper breath widens small airways just enough to bring more of them into view. Differences in breath explain about two thirds of the change between the two scans.
+
+![A deeper breath shows more airway](figures/fig3_breath.png)
+
+### 6. One thin scan can predict the thick-slice loss
+
+I averaged thin slices into thick ones on the computer and ran the model again. The simulated loss matched the real one: 26.6% against 26.3% at 2.5 mm, and 73.9% against 74.1% at 5 mm. For every one of the 26 people, the two were within 8 points.
+
+Put side by side, the causes look like this:
+
+![What moves the airway number](figures/fig4_what_moves_it.png)
+
+## The verdict, by my own rules
+
+I wrote down every rule and threshold before I downloaded a single scan, and locked the files with hashes. Nothing was tuned after seeing the results.
+
+Under those rules, slice thickness came out as sensitive. The 26% loss is well past my 15% line.
+
+The repeat scans came out as inconclusive. To compare branches between two scans, I first had to line the scans up. My check on that alignment was strict, and only 11 of 22 people passed it. I had asked for at least 15. (One more person was set aside by the rules because their breath differed by more than 15%.) So the formal outcome is inconclusive, and I am leaving it that way.
+
+It is a close call, too. My repeatability number for airway length came out at 19.3%, just under my 20% line for unstable. Leave out the three people whose files needed repair (more on that below), and it becomes 20.3%. Breathing explains why it sits on the edge. With the same breath, this number is 11%. With a different breath, it is 29%.
+
+Where the alignment did pass, about 90% of the small branches (under 2 mm) turned up again in the second scan. By chance you would expect about 1%.
+
+I set up the alignment on three pilot people first, so the repeat-scan verdict uses only the other 23. The pilot three are reported on their own.
+
+## Why this matters
+
+Routine scans are not all alike. In one large lung fibrosis study, slice thickness ranged from 0.5 to 5 mm and breathing was not spirometry controlled ([Thillai et al., 2024](https://doi.org/10.1164/rccm.202311-2185OC)). Airway measures from scans like these are used to track lung disease.
+
+Picture a first scan at 1.25 mm and a follow-up at 2.5 mm. On paper, the airway tree shrinks by a quarter. Nothing changed in the patient. A deeper breath on the day of one scan can add another 10% or so.
+
+Three habits help:
+
+- Compare scans that have the same slice thickness.
+- Report lung volume next to every airway number.
+- Report airway length or branch count, not just volume.
+
+If you can't match the slice thickness, simulate it. Averaging thin slices is cheap, and here it predicted the real loss well.
+
+## How it was done
+
+- Data: RIDER Lung CT, version 3 (released June 2024), from The Cancer Imaging Archive. 26 of its 32 people had exactly two same-day scans with all six rebuilds. That is 312 series, about 24 GB. One hospital, one scanner maker (GE).
+- Model: the lung airway model from TotalSegmentator: an nnU-Net trained with Skeleton Recall loss on 282 scans. I ran it on each full scan, without its usual lung crop, so crop differences could not creep in.
+- Measurement: each airway mask became a centre line. I measured the length of the part inside the lungs, past the main bronchi. Two branches count as a match when at least half of one lies within 1.5 mm of the other.
+- Repeat scans: lined up using CT intensities and a lung outline from a separate model. The airway masks never touched the alignment.
+- Computer: one Mac mini, about a day of running. No training, no cloud GPUs.
+
+Two details for anyone who works with CT:
+
+- Archive repairs: 22 of the 276 series I downloaded held two scan passes inside one series, or mixed two slice thicknesses. I kept the main pass with a fixed rule, written down before running the model. Every result is reported with and without those three people. Only the close call above changes.
+- Resampling: when the spacing is more than three times uneven (`ANISO_THRESHOLD = 3`), nnU-Net resamples along z with nearest neighbour (`order_z = 0`). That would treat thin and thick scans differently. So every scan was first moved onto the model's own grid (1.0 x 0.703 x 0.703 mm) the same way, with plain linear interpolation, and the code checks that nnU-Net's own resampling stays off. I compared both routes on the pilot before choosing.
+
+## Limits
+
+- One hospital, lung cancer patients, one scanner maker, one AI model, 26 people.
+- The scan times come from de-identified file headers. "About eight minutes apart" is what the headers say (5 to 14 minutes).
+- Turning up again in a second scan means consistent, not correct. Nobody traced these trees by hand.
+
+## What's in here
+
+| Path | What it is |
+| --- | --- |
+| `PROTOCOL_LOCKED_2026-12-17.md` | The rules, written before any download |
+| `PROTOCOL_AMENDMENT_1` to `3` | Three changes, each locked before the step it covers |
+| `PROTOCOL_SHA256.txt` | Hashes of the protocol, manifest and scripts at lock time |
+| `manifest_26patients.json` | The exact 312 series used |
+| `code/` | Every script |
+| `results_full/` | Result tables for all 26 people |
+| `results_pilot/control_common_grid/` | The resampling comparison on the pilot |
+| `data_full/*.json`, `data_full/*.jsonl` | Download checks and model run logs |
+| `figures/` | The figures above |
+
+In the tables, measurement A is the six rebuilds of one scan, B is the repeat scan, and C is the simulation.
+
+The decision labels in the protocol are in Turkish. KARARLI means stable, DUYARLI sensitive, ARA in between, KARARSIZ unstable and SONUÇSUZ inconclusive.
+
+To check that the locked files are unchanged:
+
+```bash
+shasum -a 256 -c PROTOCOL_SHA256.txt
+```
+
+## Run it yourself
+
+You need Python 3.12, about 45 GB of free disk and a day of computer time. The scripts use the Apple GPU (`mps`) when they find one and the CPU otherwise, which is much slower.
+
+```bash
+pip install -r requirements.txt
+```
+
+Get the two TotalSegmentator models (the airway model and the lung lobe model):
+
+```bash
+TOTALSEG_HOME_DIR=$PWD/totalseg_home python -c "from totalsegmentator.libs import download_pretrained_weights as d; d(117); d(291)"
+```
+
+The scripts point at the folders where I ran them. Point them at yours once. This changes the script hashes, so check those first.
+
+```bash
+sed -i '' -e "s#/Users/macmini/Downloads/rider-airway-audit#$PWD#g" \
+          -e "s#/Users/macmini/Downloads/shrink-measure/totalseg_home#$PWD/totalseg_home#g" \
+          -e "s#/Users/macmini/Downloads/RIDER-Lung-CT#$PWD/RIDER-Lung-CT#g" code/*.py
+```
+
+On Linux, drop the `''` after `-i`. `build_manifest.py` also needs the [TCIA digest file](https://www.cancerimagingarchive.net/wp-content/uploads/RIDER-Lung-CT_v3_20240625-nbia-digest.xlsx) in the repo folder.
+
+I ran the scripts in this order:
+
+1. `build_manifest.py` picks the 26 people and their 312 series.
+2. `download_pilot.py` downloads the three pilot people.
+3. `run_inference.py` runs both models on the pilot.
+4. `measure_a.py`, `measure_b.py` and `measure_c.py` hold the three measurements and ran on the pilot first. `tree_world.py` turns masks into trees.
+5. `run_reg_parallel.py`, `audit_pilot_details.py` and `make_pilot_report.py` check the pilot.
+6. `control_common_grid.py` compares the two resampling routes.
+7. `download_remaining23.py` downloads and checks the other 23 people.
+8. `convert_filtered_22.py` repairs the 22 series.
+9. `run_full_291.py` finds the lung lobes for the 23.
+10. `run_full_117_common.py` runs the airway model on all 416 scans (312 real, 104 simulated).
+11. `run_full_measure_b.py` compares the repeat scans.
+12. `run_full_measure_ac.py` compares the rebuilds and the simulation.
+13. `make_full_report.py` writes the long technical report (in Turkish).
+14. `make_readme_figures.py` draws the figures in this README.
+
+## Credits
+
+- RIDER Lung CT: Zhao B, Schwartz LH, Kris MG, Riely GJ. *Coffee-break lung CT collection with scan images reconstructed at multiple imaging parameters*, version 3. The Cancer Imaging Archive. [doi:10.7937/k9/tcia.2015.u1x8a5nr](https://doi.org/10.7937/k9/tcia.2015.u1x8a5nr). Data descriptor in Scientific Data (2024): [doi:10.1038/s41597-024-04085-3](https://doi.org/10.1038/s41597-024-04085-3). CC BY 4.0.
+- TotalSegmentator: Wasserthal J, et al. Radiology: Artificial Intelligence, 2023. [doi:10.1148/ryai.230024](https://doi.org/10.1148/ryai.230024)
+- nnU-Net: Isensee F, et al. Nature Methods, 2021. [doi:10.1038/s41592-020-01008-z](https://doi.org/10.1038/s41592-020-01008-z)
+- Skeleton Recall loss: Kirchhoff Y, et al. ECCV 2024. [arXiv:2404.03010](https://arxiv.org/abs/2404.03010)
+- Thillai M, et al. American Journal of Respiratory and Critical Care Medicine, 2024. [doi:10.1164/rccm.202311-2185OC](https://doi.org/10.1164/rccm.202311-2185OC)
+
+The code is MIT licensed. The result tables come from RIDER Lung CT (CC BY 4.0), so please credit the collection if you use them. No scan images are stored here.

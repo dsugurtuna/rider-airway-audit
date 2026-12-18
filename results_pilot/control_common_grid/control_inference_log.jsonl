@@ -1,0 +1,9 @@
+{"patient": "RIDER-1286684383", "acq": 1, "cell": "1.25_LUNG", "shape_zyx": [336, 455, 455], "sp_zyx": [1.0, 0.703125, 0.703125], "device": "mps", "seconds": 96.98, "airway_vox": 127919}
+{"patient": "RIDER-1286684383", "acq": 1, "cell": "2.5_LUNG", "shape_zyx": [336, 455, 455], "sp_zyx": [1.0, 0.703125, 0.703125], "device": "mps", "seconds": 100.71, "airway_vox": 128890}
+{"patient": "RIDER-1286684383", "acq": 1, "cell": "5.0_LUNG", "shape_zyx": [336, 455, 455], "sp_zyx": [1.0, 0.703125, 0.703125], "device": "mps", "seconds": 102.91, "airway_vox": 118068}
+{"patient": "RIDER-2799584460", "acq": 1, "cell": "1.25_LUNG", "shape_zyx": [316, 497, 497], "sp_zyx": [1.0, 0.703125, 0.703125], "device": "mps", "seconds": 145.73, "airway_vox": 126496}
+{"patient": "RIDER-2799584460", "acq": 1, "cell": "2.5_LUNG", "shape_zyx": [316, 497, 497], "sp_zyx": [1.0, 0.703125, 0.703125], "device": "mps", "seconds": 148.65, "airway_vox": 122159}
+{"patient": "RIDER-2799584460", "acq": 1, "cell": "5.0_LUNG", "shape_zyx": [316, 497, 497], "sp_zyx": [1.0, 0.703125, 0.703125], "device": "mps", "seconds": 140.14, "airway_vox": 102072}
+{"patient": "RIDER-1332496276", "acq": 1, "cell": "1.25_LUNG", "shape_zyx": [311, 534, 534], "sp_zyx": [1.0, 0.703125, 0.703125], "device": "mps", "seconds": 121.31, "airway_vox": 171761}
+{"patient": "RIDER-1332496276", "acq": 1, "cell": "2.5_LUNG", "shape_zyx": [311, 534, 534], "sp_zyx": [1.0, 0.703125, 0.703125], "device": "mps", "seconds": 120.68, "airway_vox": 166154}
+{"patient": "RIDER-1332496276", "acq": 1, "cell": "5.0_LUNG", "shape_zyx": [311, 534, 534], "sp_zyx": [1.0, 0.703125, 0.703125], "device": "mps", "seconds": 126.65, "airway_vox": 143630}

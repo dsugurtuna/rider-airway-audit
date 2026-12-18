@@ -1,0 +1,15 @@
+# Versions used for the run reported in the README (Python 3.12, macOS on Apple silicon).
+TotalSegmentator==2.18.0
+nnunetv2==2.8.1
+torch==2.15.0
+SimpleITK==2.5.8
+nibabel==5.5.0
+pydicom==3.0.2
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+scikit-image==0.26.0
+skan==0.13.1
+networkx==3.7
+openpyxl==3.1.5
+matplotlib==3.11.2

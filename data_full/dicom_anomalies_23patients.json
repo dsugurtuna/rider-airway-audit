@@ -1,0 +1,1714 @@
+{
+  "n_anomalous_series": 22,
+  "anomalous_patients": [
+    "RIDER-2357766186",
+    "RIDER-5195703382",
+    "RIDER-9762593735"
+  ],
+  "series": [
+    {
+      "patient": "RIDER-2357766186",
+      "acq_idx": 1,
+      "cell": "1.25_LUNG",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.265548020201225134053509754920525800722",
+      "slices": 374,
+      "unique_z": 249,
+      "thick_set": [
+        1.25,
+        2.5
+      ],
+      "kernel_set": [
+        "LUNG"
+      ],
+      "acq_num_set": [
+        "1"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20061230",
+          "092329"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.755859,
+          0.755859
+        ]
+      ],
+      "median_dz_mm": 1.25,
+      "max_dz_dev_mm": 308.75,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_thick:[1.25, 2.5]",
+        "duplicate_z:249_vs_374",
+        "nonuniform_dz:med=1.250_maxdev=308.750"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 1.25,
+          "n_slices": 249,
+          "z_min": -307.25,
+          "z_max": 2.75,
+          "times": [
+            "092329"
+          ],
+          "unique_dz": [
+            1.25
+          ],
+          "inst_min": 1,
+          "inst_max": 249
+        },
+        {
+          "acq_num": "1",
+          "thickness_mm": 2.5,
+          "n_slices": 125,
+          "z_min": -307.25,
+          "z_max": 2.75,
+          "times": [
+            "092329"
+          ],
+          "unique_dz": [
+            2.5
+          ],
+          "inst_min": 250,
+          "inst_max": 374
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 0.0
+    },
+    {
+      "patient": "RIDER-2357766186",
+      "acq_idx": 1,
+      "cell": "1.25_STANDARD",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.245739381468260379079336828879080176815",
+      "slices": 270,
+      "unique_z": 270,
+      "thick_set": [
+        1.25
+      ],
+      "kernel_set": [
+        "STANDARD"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20061230",
+          "092329"
+        ],
+        [
+          "20061230",
+          "092504"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.755859,
+          0.755859
+        ]
+      ],
+      "median_dz_mm": 1.25,
+      "max_dz_dev_mm": 3.75,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']",
+        "nonuniform_dz:med=1.250_maxdev=3.750"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 1.25,
+          "n_slices": 249,
+          "z_min": -307.25,
+          "z_max": 2.75,
+          "times": [
+            "092329"
+          ],
+          "unique_dz": [
+            1.25
+          ],
+          "inst_min": 1,
+          "inst_max": 249
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 1.25,
+          "n_slices": 21,
+          "z_min": -337.25,
+          "z_max": -312.25,
+          "times": [
+            "092504"
+          ],
+          "unique_dz": [
+            1.25
+          ],
+          "inst_min": 250,
+          "inst_max": 270
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 40.0
+    },
+    {
+      "patient": "RIDER-2357766186",
+      "acq_idx": 1,
+      "cell": "2.5_STANDARD",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.337062152783594856574042980033567232966",
+      "slices": 136,
+      "unique_z": 136,
+      "thick_set": [
+        2.5
+      ],
+      "kernel_set": [
+        "STANDARD"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20061230",
+          "092329"
+        ],
+        [
+          "20061230",
+          "092504"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.755859,
+          0.755859
+        ]
+      ],
+      "median_dz_mm": 2.5,
+      "max_dz_dev_mm": 2.5,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']",
+        "nonuniform_dz:med=2.500_maxdev=2.500"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 2.5,
+          "n_slices": 125,
+          "z_min": -307.25,
+          "z_max": 2.75,
+          "times": [
+            "092329"
+          ],
+          "unique_dz": [
+            2.5
+          ],
+          "inst_min": 1,
+          "inst_max": 125
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 2.5,
+          "n_slices": 11,
+          "z_min": -337.25,
+          "z_max": -312.25,
+          "times": [
+            "092504"
+          ],
+          "unique_dz": [
+            2.5
+          ],
+          "inst_min": 126,
+          "inst_max": 136
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 0.0
+    },
+    {
+      "patient": "RIDER-2357766186",
+      "acq_idx": 1,
+      "cell": "5.0_STANDARD",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.139986920351554679060253647693437317732",
+      "slices": 69,
+      "unique_z": 69,
+      "thick_set": [
+        5.0
+      ],
+      "kernel_set": [
+        "STANDARD"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20061230",
+          "092329"
+        ],
+        [
+          "20061230",
+          "092504"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.755859,
+          0.755859
+        ]
+      ],
+      "median_dz_mm": 5.0,
+      "max_dz_dev_mm": 0.0,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 5.0,
+          "n_slices": 63,
+          "z_min": -307.25,
+          "z_max": 2.75,
+          "times": [
+            "092329"
+          ],
+          "unique_dz": [
+            5.0
+          ],
+          "inst_min": 1,
+          "inst_max": 63
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 5.0,
+          "n_slices": 6,
+          "z_min": -337.25,
+          "z_max": -312.25,
+          "times": [
+            "092504"
+          ],
+          "unique_dz": [
+            5.0
+          ],
+          "inst_min": 64,
+          "inst_max": 69
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 0.0
+    },
+    {
+      "patient": "RIDER-5195703382",
+      "acq_idx": 2,
+      "cell": "1.25_LUNG",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.248180391109041145975348915013524380944",
+      "slices": 266,
+      "unique_z": 266,
+      "thick_set": [
+        1.25
+      ],
+      "kernel_set": [
+        "LUNG"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20070121",
+          "113139"
+        ],
+        [
+          "20070121",
+          "113217"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.748047,
+          0.748047
+        ]
+      ],
+      "median_dz_mm": 1.25,
+      "max_dz_dev_mm": 3.75,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']",
+        "nonuniform_dz:med=1.250_maxdev=3.750"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 1.25,
+          "n_slices": 245,
+          "z_min": -318.75,
+          "z_max": -13.75,
+          "times": [
+            "113139"
+          ],
+          "unique_dz": [
+            1.25
+          ],
+          "inst_min": 1,
+          "inst_max": 245
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 1.25,
+          "n_slices": 21,
+          "z_min": -348.75,
+          "z_max": -323.75,
+          "times": [
+            "113217"
+          ],
+          "unique_dz": [
+            1.25
+          ],
+          "inst_min": 246,
+          "inst_max": 266
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 0.0
+    },
+    {
+      "patient": "RIDER-5195703382",
+      "acq_idx": 2,
+      "cell": "1.25_STANDARD",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.236649778975197920898895011283488638855",
+      "slices": 266,
+      "unique_z": 266,
+      "thick_set": [
+        1.25
+      ],
+      "kernel_set": [
+        "STANDARD"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20070121",
+          "113139"
+        ],
+        [
+          "20070121",
+          "113217"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.703125,
+          0.703125
+        ]
+      ],
+      "median_dz_mm": 1.25,
+      "max_dz_dev_mm": 3.75,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']",
+        "nonuniform_dz:med=1.250_maxdev=3.750"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 1.25,
+          "n_slices": 245,
+          "z_min": -318.75,
+          "z_max": -13.75,
+          "times": [
+            "113139"
+          ],
+          "unique_dz": [
+            1.25
+          ],
+          "inst_min": 1,
+          "inst_max": 245
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 1.25,
+          "n_slices": 21,
+          "z_min": -348.75,
+          "z_max": -323.75,
+          "times": [
+            "113217"
+          ],
+          "unique_dz": [
+            1.25
+          ],
+          "inst_min": 246,
+          "inst_max": 266
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 87.4
+    },
+    {
+      "patient": "RIDER-5195703382",
+      "acq_idx": 2,
+      "cell": "2.5_LUNG",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.224856539323569345355544340897666232765",
+      "slices": 134,
+      "unique_z": 134,
+      "thick_set": [
+        2.5
+      ],
+      "kernel_set": [
+        "LUNG"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20070121",
+          "113139"
+        ],
+        [
+          "20070121",
+          "113217"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.748047,
+          0.748047
+        ]
+      ],
+      "median_dz_mm": 2.5,
+      "max_dz_dev_mm": 2.5,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']",
+        "nonuniform_dz:med=2.500_maxdev=2.500"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 2.5,
+          "n_slices": 123,
+          "z_min": -318.75,
+          "z_max": -13.75,
+          "times": [
+            "113139"
+          ],
+          "unique_dz": [
+            2.5
+          ],
+          "inst_min": 1,
+          "inst_max": 123
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 2.5,
+          "n_slices": 11,
+          "z_min": -348.75,
+          "z_max": -323.75,
+          "times": [
+            "113217"
+          ],
+          "unique_dz": [
+            2.5
+          ],
+          "inst_min": 124,
+          "inst_max": 134
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 42.5
+    },
+    {
+      "patient": "RIDER-5195703382",
+      "acq_idx": 2,
+      "cell": "2.5_STANDARD",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.103980286881453465067802649218669962577",
+      "slices": 134,
+      "unique_z": 134,
+      "thick_set": [
+        2.5
+      ],
+      "kernel_set": [
+        "STANDARD"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20070121",
+          "113139"
+        ],
+        [
+          "20070121",
+          "113217"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.748047,
+          0.748047
+        ]
+      ],
+      "median_dz_mm": 2.5,
+      "max_dz_dev_mm": 2.5,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']",
+        "nonuniform_dz:med=2.500_maxdev=2.500"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 2.5,
+          "n_slices": 123,
+          "z_min": -318.75,
+          "z_max": -13.75,
+          "times": [
+            "113139"
+          ],
+          "unique_dz": [
+            2.5
+          ],
+          "inst_min": 1,
+          "inst_max": 123
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 2.5,
+          "n_slices": 11,
+          "z_min": -348.75,
+          "z_max": -323.75,
+          "times": [
+            "113217"
+          ],
+          "unique_dz": [
+            2.5
+          ],
+          "inst_min": 124,
+          "inst_max": 134
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 0.0
+    },
+    {
+      "patient": "RIDER-5195703382",
+      "acq_idx": 2,
+      "cell": "5.0_LUNG",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.201088334418069857256421013569741292606",
+      "slices": 68,
+      "unique_z": 68,
+      "thick_set": [
+        5.0
+      ],
+      "kernel_set": [
+        "LUNG"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20070121",
+          "113139"
+        ],
+        [
+          "20070121",
+          "113217"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.703125,
+          0.703125
+        ]
+      ],
+      "median_dz_mm": 5.0,
+      "max_dz_dev_mm": 0.0,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 5.0,
+          "n_slices": 62,
+          "z_min": -318.75,
+          "z_max": -13.75,
+          "times": [
+            "113139"
+          ],
+          "unique_dz": [
+            5.0
+          ],
+          "inst_min": 1,
+          "inst_max": 62
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 5.0,
+          "n_slices": 6,
+          "z_min": -348.75,
+          "z_max": -323.75,
+          "times": [
+            "113217"
+          ],
+          "unique_dz": [
+            5.0
+          ],
+          "inst_min": 63,
+          "inst_max": 68
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 23.1
+    },
+    {
+      "patient": "RIDER-5195703382",
+      "acq_idx": 2,
+      "cell": "5.0_STANDARD",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.165714552393233314555771678230893634440",
+      "slices": 68,
+      "unique_z": 68,
+      "thick_set": [
+        5.0
+      ],
+      "kernel_set": [
+        "STANDARD"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20070121",
+          "113139"
+        ],
+        [
+          "20070121",
+          "113217"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.748047,
+          0.748047
+        ]
+      ],
+      "median_dz_mm": 5.0,
+      "max_dz_dev_mm": 0.0,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 5.0,
+          "n_slices": 62,
+          "z_min": -318.75,
+          "z_max": -13.75,
+          "times": [
+            "113139"
+          ],
+          "unique_dz": [
+            5.0
+          ],
+          "inst_min": 1,
+          "inst_max": 62
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 5.0,
+          "n_slices": 6,
+          "z_min": -348.75,
+          "z_max": -323.75,
+          "times": [
+            "113217"
+          ],
+          "unique_dz": [
+            5.0
+          ],
+          "inst_min": 63,
+          "inst_max": 68
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 0.0
+    },
+    {
+      "patient": "RIDER-9762593735",
+      "acq_idx": 1,
+      "cell": "1.25_LUNG",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.153154361008039633951335852070659905011",
+      "slices": 274,
+      "unique_z": 274,
+      "thick_set": [
+        1.25
+      ],
+      "kernel_set": [
+        "LUNG"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20070221",
+          "083040"
+        ],
+        [
+          "20070221",
+          "083127"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.869141,
+          0.869141
+        ]
+      ],
+      "median_dz_mm": 1.25,
+      "max_dz_dev_mm": 3.75,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']",
+        "nonuniform_dz:med=1.250_maxdev=3.750"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 1.25,
+          "n_slices": 257,
+          "z_min": -295.0,
+          "z_max": 25.0,
+          "times": [
+            "083040"
+          ],
+          "unique_dz": [
+            1.25
+          ],
+          "inst_min": 1,
+          "inst_max": 257
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 1.25,
+          "n_slices": 17,
+          "z_min": -320.0,
+          "z_max": -300.0,
+          "times": [
+            "083127"
+          ],
+          "unique_dz": [
+            1.25
+          ],
+          "inst_min": 258,
+          "inst_max": 274
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 0.0
+    },
+    {
+      "patient": "RIDER-9762593735",
+      "acq_idx": 1,
+      "cell": "1.25_STANDARD",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.19442713306431734799704130932409342370",
+      "slices": 274,
+      "unique_z": 274,
+      "thick_set": [
+        1.25
+      ],
+      "kernel_set": [
+        "STANDARD"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20070221",
+          "083040"
+        ],
+        [
+          "20070221",
+          "083127"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.869141,
+          0.869141
+        ]
+      ],
+      "median_dz_mm": 1.25,
+      "max_dz_dev_mm": 3.75,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']",
+        "nonuniform_dz:med=1.250_maxdev=3.750"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 1.25,
+          "n_slices": 257,
+          "z_min": -295.0,
+          "z_max": 25.0,
+          "times": [
+            "083040"
+          ],
+          "unique_dz": [
+            1.25
+          ],
+          "inst_min": 1,
+          "inst_max": 257
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 1.25,
+          "n_slices": 17,
+          "z_min": -320.0,
+          "z_max": -300.0,
+          "times": [
+            "083127"
+          ],
+          "unique_dz": [
+            1.25
+          ],
+          "inst_min": 258,
+          "inst_max": 274
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 111.6
+    },
+    {
+      "patient": "RIDER-9762593735",
+      "acq_idx": 1,
+      "cell": "2.5_LUNG",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.94073702843746298841419341728271347685",
+      "slices": 138,
+      "unique_z": 138,
+      "thick_set": [
+        2.5
+      ],
+      "kernel_set": [
+        "LUNG"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20070221",
+          "083040"
+        ],
+        [
+          "20070221",
+          "083127"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.869141,
+          0.869141
+        ]
+      ],
+      "median_dz_mm": 2.5,
+      "max_dz_dev_mm": 2.5,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']",
+        "nonuniform_dz:med=2.500_maxdev=2.500"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 2.5,
+          "n_slices": 129,
+          "z_min": -295.0,
+          "z_max": 25.0,
+          "times": [
+            "083040"
+          ],
+          "unique_dz": [
+            2.5
+          ],
+          "inst_min": 1,
+          "inst_max": 129
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 2.5,
+          "n_slices": 9,
+          "z_min": -320.0,
+          "z_max": -300.0,
+          "times": [
+            "083127"
+          ],
+          "unique_dz": [
+            2.5
+          ],
+          "inst_min": 130,
+          "inst_max": 138
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 53.8
+    },
+    {
+      "patient": "RIDER-9762593735",
+      "acq_idx": 1,
+      "cell": "2.5_STANDARD",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.301372325948353598150413544799825394008",
+      "slices": 138,
+      "unique_z": 138,
+      "thick_set": [
+        2.5
+      ],
+      "kernel_set": [
+        "STANDARD"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20070221",
+          "083040"
+        ],
+        [
+          "20070221",
+          "083127"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.869141,
+          0.869141
+        ]
+      ],
+      "median_dz_mm": 2.5,
+      "max_dz_dev_mm": 2.5,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']",
+        "nonuniform_dz:med=2.500_maxdev=2.500"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 2.5,
+          "n_slices": 129,
+          "z_min": -295.0,
+          "z_max": 25.0,
+          "times": [
+            "083040"
+          ],
+          "unique_dz": [
+            2.5
+          ],
+          "inst_min": 1,
+          "inst_max": 129
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 2.5,
+          "n_slices": 9,
+          "z_min": -320.0,
+          "z_max": -300.0,
+          "times": [
+            "083127"
+          ],
+          "unique_dz": [
+            2.5
+          ],
+          "inst_min": 130,
+          "inst_max": 138
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 0.0
+    },
+    {
+      "patient": "RIDER-9762593735",
+      "acq_idx": 1,
+      "cell": "5.0_LUNG",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.132303645794563082355704832933183339890",
+      "slices": 58,
+      "unique_z": 58,
+      "thick_set": [
+        5.0
+      ],
+      "kernel_set": [
+        "LUNG"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20070221",
+          "083040"
+        ],
+        [
+          "20070221",
+          "083127"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.611328,
+          0.611328
+        ]
+      ],
+      "median_dz_mm": 5.0,
+      "max_dz_dev_mm": 15.0,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']",
+        "nonuniform_dz:med=5.000_maxdev=15.000"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 5.0,
+          "n_slices": 57,
+          "z_min": -280.0,
+          "z_max": 0.0,
+          "times": [
+            "083040"
+          ],
+          "unique_dz": [
+            5.0
+          ],
+          "inst_min": 1,
+          "inst_max": 57
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 5.0,
+          "n_slices": 1,
+          "z_min": -300.0,
+          "z_max": -300.0,
+          "times": [
+            "083127"
+          ],
+          "unique_dz": [],
+          "inst_min": 58,
+          "inst_max": 58
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 0.0
+    },
+    {
+      "patient": "RIDER-9762593735",
+      "acq_idx": 1,
+      "cell": "5.0_STANDARD",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.215410445605559457368785823516090559126",
+      "slices": 70,
+      "unique_z": 70,
+      "thick_set": [
+        5.0
+      ],
+      "kernel_set": [
+        "STANDARD"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20070221",
+          "083040"
+        ],
+        [
+          "20070221",
+          "083127"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.869141,
+          0.869141
+        ]
+      ],
+      "median_dz_mm": 5.0,
+      "max_dz_dev_mm": 0.0,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 5.0,
+          "n_slices": 65,
+          "z_min": -295.0,
+          "z_max": 25.0,
+          "times": [
+            "083040"
+          ],
+          "unique_dz": [
+            5.0
+          ],
+          "inst_min": 1,
+          "inst_max": 65
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 5.0,
+          "n_slices": 5,
+          "z_min": -320.0,
+          "z_max": -300.0,
+          "times": [
+            "083127"
+          ],
+          "unique_dz": [
+            5.0
+          ],
+          "inst_min": 66,
+          "inst_max": 70
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 17.8
+    },
+    {
+      "patient": "RIDER-9762593735",
+      "acq_idx": 2,
+      "cell": "1.25_LUNG",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.209789422634311529320468116595125706544",
+      "slices": 270,
+      "unique_z": 270,
+      "thick_set": [
+        1.25
+      ],
+      "kernel_set": [
+        "LUNG"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20070221",
+          "083712"
+        ],
+        [
+          "20070221",
+          "083749"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.876953,
+          0.876953
+        ]
+      ],
+      "median_dz_mm": 1.25,
+      "max_dz_dev_mm": 3.75,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']",
+        "nonuniform_dz:med=1.250_maxdev=3.750"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 1.25,
+          "n_slices": 253,
+          "z_min": -330.0,
+          "z_max": -15.0,
+          "times": [
+            "083712"
+          ],
+          "unique_dz": [
+            1.25
+          ],
+          "inst_min": 1,
+          "inst_max": 253
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 1.25,
+          "n_slices": 17,
+          "z_min": -355.0,
+          "z_max": -335.0,
+          "times": [
+            "083749"
+          ],
+          "unique_dz": [
+            1.25
+          ],
+          "inst_min": 254,
+          "inst_max": 270
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 0.0
+    },
+    {
+      "patient": "RIDER-9762593735",
+      "acq_idx": 2,
+      "cell": "1.25_STANDARD",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.88530805781259511041705198192704673633",
+      "slices": 270,
+      "unique_z": 270,
+      "thick_set": [
+        1.25
+      ],
+      "kernel_set": [
+        "STANDARD"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20070221",
+          "083712"
+        ],
+        [
+          "20070221",
+          "083749"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.876953,
+          0.876953
+        ]
+      ],
+      "median_dz_mm": 1.25,
+      "max_dz_dev_mm": 3.75,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']",
+        "nonuniform_dz:med=1.250_maxdev=3.750"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 1.25,
+          "n_slices": 253,
+          "z_min": -330.0,
+          "z_max": -15.0,
+          "times": [
+            "083712"
+          ],
+          "unique_dz": [
+            1.25
+          ],
+          "inst_min": 1,
+          "inst_max": 253
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 1.25,
+          "n_slices": 17,
+          "z_min": -355.0,
+          "z_max": -335.0,
+          "times": [
+            "083749"
+          ],
+          "unique_dz": [
+            1.25
+          ],
+          "inst_min": 254,
+          "inst_max": 270
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 56.6
+    },
+    {
+      "patient": "RIDER-9762593735",
+      "acq_idx": 2,
+      "cell": "2.5_LUNG",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.44363014597873586845529040263394007722",
+      "slices": 136,
+      "unique_z": 136,
+      "thick_set": [
+        2.5
+      ],
+      "kernel_set": [
+        "LUNG"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20070221",
+          "083712"
+        ],
+        [
+          "20070221",
+          "083749"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.876953,
+          0.876953
+        ]
+      ],
+      "median_dz_mm": 2.5,
+      "max_dz_dev_mm": 2.5,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']",
+        "nonuniform_dz:med=2.500_maxdev=2.500"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 2.5,
+          "n_slices": 127,
+          "z_min": -330.0,
+          "z_max": -15.0,
+          "times": [
+            "083712"
+          ],
+          "unique_dz": [
+            2.5
+          ],
+          "inst_min": 1,
+          "inst_max": 127
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 2.5,
+          "n_slices": 9,
+          "z_min": -355.0,
+          "z_max": -335.0,
+          "times": [
+            "083749"
+          ],
+          "unique_dz": [
+            2.5
+          ],
+          "inst_min": 128,
+          "inst_max": 136
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 70.4
+    },
+    {
+      "patient": "RIDER-9762593735",
+      "acq_idx": 2,
+      "cell": "2.5_STANDARD",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.113210534083276675915708530449559809903",
+      "slices": 136,
+      "unique_z": 136,
+      "thick_set": [
+        2.5
+      ],
+      "kernel_set": [
+        "STANDARD"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20070221",
+          "083712"
+        ],
+        [
+          "20070221",
+          "083749"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.876953,
+          0.876953
+        ]
+      ],
+      "median_dz_mm": 2.5,
+      "max_dz_dev_mm": 2.5,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']",
+        "nonuniform_dz:med=2.500_maxdev=2.500"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 2.5,
+          "n_slices": 127,
+          "z_min": -330.0,
+          "z_max": -15.0,
+          "times": [
+            "083712"
+          ],
+          "unique_dz": [
+            2.5
+          ],
+          "inst_min": 1,
+          "inst_max": 127
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 2.5,
+          "n_slices": 9,
+          "z_min": -355.0,
+          "z_max": -335.0,
+          "times": [
+            "083749"
+          ],
+          "unique_dz": [
+            2.5
+          ],
+          "inst_min": 128,
+          "inst_max": 136
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 0.0
+    },
+    {
+      "patient": "RIDER-9762593735",
+      "acq_idx": 2,
+      "cell": "5.0_LUNG",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.105416342311328952350019942552367379705",
+      "slices": 58,
+      "unique_z": 58,
+      "thick_set": [
+        5.0
+      ],
+      "kernel_set": [
+        "LUNG"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20070221",
+          "083712"
+        ],
+        [
+          "20070221",
+          "083749"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.623047,
+          0.623047
+        ]
+      ],
+      "median_dz_mm": 5.0,
+      "max_dz_dev_mm": 20.0,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']",
+        "nonuniform_dz:med=5.000_maxdev=20.000"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 5.0,
+          "n_slices": 57,
+          "z_min": -310.0,
+          "z_max": -30.0,
+          "times": [
+            "083712"
+          ],
+          "unique_dz": [
+            5.0
+          ],
+          "inst_min": 1,
+          "inst_max": 57
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 5.0,
+          "n_slices": 1,
+          "z_min": -335.0,
+          "z_max": -335.0,
+          "times": [
+            "083749"
+          ],
+          "unique_dz": [],
+          "inst_min": 58,
+          "inst_max": 58
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 26.1
+    },
+    {
+      "patient": "RIDER-9762593735",
+      "acq_idx": 2,
+      "cell": "5.0_STANDARD",
+      "series_uid": "1.3.6.1.4.1.14519.5.2.1.176206650687994365387004670312394443896",
+      "slices": 69,
+      "unique_z": 69,
+      "thick_set": [
+        5.0
+      ],
+      "kernel_set": [
+        "STANDARD"
+      ],
+      "acq_num_set": [
+        "1",
+        "2"
+      ],
+      "acq_dt_hdr": [
+        [
+          "20070221",
+          "083712"
+        ],
+        [
+          "20070221",
+          "083749"
+        ]
+      ],
+      "pixel_spacing_set": [
+        [
+          0.876953,
+          0.876953
+        ]
+      ],
+      "median_dz_mm": 5.0,
+      "max_dz_dev_mm": 0.0,
+      "is_clean": false,
+      "anomaly_reasons": [
+        "multi_acq_num:['1', '2']"
+      ],
+      "subgroups": [
+        {
+          "acq_num": "1",
+          "thickness_mm": 5.0,
+          "n_slices": 64,
+          "z_min": -330.0,
+          "z_max": -15.0,
+          "times": [
+            "083712"
+          ],
+          "unique_dz": [
+            5.0
+          ],
+          "inst_min": 1,
+          "inst_max": 64
+        },
+        {
+          "acq_num": "2",
+          "thickness_mm": 5.0,
+          "n_slices": 5,
+          "z_min": -355.0,
+          "z_max": -335.0,
+          "times": [
+            "083749"
+          ],
+          "unique_dz": [
+            5.0
+          ],
+          "inst_min": 65,
+          "inst_max": 69
+        }
+      ],
+      "decoded_sha256": null,
+      "lps_ras_check_mm": null,
+      "nifti_path": null,
+      "nifti_mb": null,
+      "dl_seconds": 0.0
+    }
+  ]
+}
