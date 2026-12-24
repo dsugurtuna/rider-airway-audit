@@ -1,8 +1,12 @@
 __pycache__/
 *.pyc
 .DS_Store
+.pytest_cache/
 totalseg_home/
 *.xlsx
+
+# Made by tools/make_run_folder.py
+/run/
 
 # Scans and masks stay local. Only small logs and checks are kept.
 data_pilot/

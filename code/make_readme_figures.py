@@ -1,7 +1,7 @@
-"""Make the four README figures from the result tables (and, for figure 1, the saved airway masks).
+"""Make the README figures from the result tables (and, for figure 1, the saved airway masks).
 
 Run from anywhere:  python code/make_readme_figures.py [PATIENT] [ACQ]
-Figures 2 to 4 need only results_full/. Figure 1 also needs data_full/pred_117_common/.
+Figures 2 to 5 need only results_full/. Figure 1 also needs data_full/pred_117_common/.
 """
 import sys
 from pathlib import Path

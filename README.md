@@ -1,5 +1,6 @@
 # Same lungs, different trees
 
+[![Tests](https://github.com/dsugurtuna/rider-airway-audit/actions/workflows/tests.yml/badge.svg)](https://github.com/dsugurtuna/rider-airway-audit/actions/workflows/tests.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25367789.svg)](https://doi.org/10.5281/zenodo.25367789)
 
 Scan the same person twice on the same day. Does an AI model trace the same airway tree inside their lungs? And what happens when the scan is saved with thicker slices?
@@ -14,7 +15,7 @@ The short answer: thick slices hide about a quarter of the tree, and breathing m
 
 ### 1. Thicker slices hide the small airways
 
-Going from 1.25 mm to 2.5 mm slices, the model found 26% less airway inside the lungs (median). It happened in 22 of the 23 people whose scans covered the same area. At 5 mm, 74% of it was gone.
+Going from 1.25 mm to 2.5 mm slices, the model found 26% less airway inside the lungs (median). All 23 people whose scans covered the same area lost some, and 22 of them lost more than 15%. At 5 mm, 74% of it was gone.
 
 ### 2. Airway volume won't warn you
 
@@ -111,7 +112,9 @@ Two details for anyone who works with CT:
 | `PROTOCOL_AMENDMENT_1` to `3` | Three changes, each locked before the step it covers |
 | `PROTOCOL_SHA256.txt` | Hashes of the protocol, manifest and scripts at lock time |
 | `manifest_26patients.json` | The exact 312 series used |
-| `code/` | Every script |
+| `code/` | Every script, as it ran |
+| `tools/make_run_folder.py` | Sets up a folder where you can run it all again |
+| `tests/` | Checks the hashes, the numbers above and the measuring code |
 | `results_full/` | Result tables for all 26 people |
 | `results_pilot/control_common_grid/` | The resampling comparison on the pilot |
 | `data_full/*.json`, `data_full/*.jsonl` | Download checks and model run logs |
@@ -127,12 +130,18 @@ To check that the locked files are unchanged:
 shasum -a 256 -c PROTOCOL_SHA256.txt
 ```
 
+To check the numbers too, install the packages below and run `python -m pytest`. It takes about a minute and needs no scans.
+
 ## Run it yourself
 
 You need Python 3.12, about 45 GB of free disk and a day of computer time. The scripts use the Apple GPU (`mps`) when they find one and the CPU otherwise, which is much slower.
 
+The scripts in `code/` are locked, and they still hold the folder names of my Mac. So one command copies them to a new folder and changes only those names. Your results land there too. The locked files and my tables stay as they are.
+
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt pytest
+python tools/make_run_folder.py
+cd run
 ```
 
 Get the two TotalSegmentator models (the airway model and the lung lobe model):
@@ -141,19 +150,9 @@ Get the two TotalSegmentator models (the airway model and the lung lobe model):
 TOTALSEG_HOME_DIR=$PWD/totalseg_home python -c "from totalsegmentator.libs import download_pretrained_weights as d; d(117); d(291)"
 ```
 
-The scripts point at the folders where I ran them. Point them at yours once. This changes the script hashes, so check those first.
+Then run the scripts one by one, for example `python code/download_pilot.py`. I ran the scripts in this order:
 
-```bash
-sed -i '' -e "s#/Users/macmini/Downloads/rider-airway-audit#$PWD#g" \
-          -e "s#/Users/macmini/Downloads/shrink-measure/totalseg_home#$PWD/totalseg_home#g" \
-          -e "s#/Users/macmini/Downloads/RIDER-Lung-CT#$PWD/RIDER-Lung-CT#g" code/*.py
-```
-
-On Linux, drop the `''` after `-i`. `build_manifest.py` also needs the [TCIA digest file](https://www.cancerimagingarchive.net/wp-content/uploads/RIDER-Lung-CT_v3_20240625-nbia-digest.xlsx) in the repo folder.
-
-I ran the scripts in this order:
-
-1. `build_manifest.py` picks the 26 people and their 312 series.
+1. `build_manifest.py` picks the 26 people and their 312 series. You can skip it, because the list is already in the folder. To make it again, put the [TCIA digest file](https://www.cancerimagingarchive.net/wp-content/uploads/RIDER-Lung-CT_v3_20240625-nbia-digest.xlsx) there first.
 2. `download_pilot.py` downloads the three pilot people.
 3. `run_inference.py` runs both models on the pilot.
 4. `measure_a.py`, `measure_b.py` and `measure_c.py` hold the three measurements and ran on the pilot first. `tree_world.py` turns masks into trees.
