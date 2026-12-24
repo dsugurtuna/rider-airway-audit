@@ -9,6 +9,8 @@ I tested this on 26 people from a public lung CT collection. Each person was sca
 
 The short answer: thick slices hide about a quarter of the tree, and breathing moves a good part of what is left.
 
+Want it all on one page? The [technical summary](docs/TECHNICAL_SUMMARY.md) has the data, the rules, what changed on the way and the outcome.
+
 ![The same airway tree at three slice thicknesses](figures/fig1_three_trees.png)
 
 ## What I found
@@ -108,6 +110,7 @@ Two details for anyone who works with CT:
 
 | Path | What it is |
 | --- | --- |
+| `docs/TECHNICAL_SUMMARY.md` | The whole study on one page, in plain English |
 | `PROTOCOL_LOCKED_2026-12-17.md` | The rules, written before this study's downloads |
 | `PROTOCOL_AMENDMENT_1` to `3` | Three changes, each locked before the step it covers |
 | `PROTOCOL_SHA256.txt` | Hashes of the protocol, manifest and scripts at lock time |
@@ -122,7 +125,7 @@ Two details for anyone who works with CT:
 
 In the tables, measurement A is the six rebuilds of one scan, B is the repeat scan, and C is the simulation.
 
-The decision labels in the protocol are in Turkish. KARARLI means stable, DUYARLI sensitive, ARA in between, KARARSIZ unstable and SONUÇSUZ inconclusive.
+The decision labels in the protocol are in Turkish. KARARLI means stable, DUYARLI sensitive, ARA in between, KARARSIZ unstable and SONUÇSUZ inconclusive. The [technical summary](docs/TECHNICAL_SUMMARY.md#words-in-the-files) lists the rest.
 
 To check that the locked files are unchanged:
 

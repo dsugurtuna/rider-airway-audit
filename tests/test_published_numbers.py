@@ -1,4 +1,4 @@
-"""Work out the results in the README again from results_full/."""
+"""Work out the results in the README and the technical summary again from results_full/."""
 from pathlib import Path
 
 import numpy as np
@@ -6,11 +6,13 @@ import pandas as pd
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-README = " ".join((REPO / "README.md").read_text(encoding="utf-8").split())
+README, SUMMARY = (" ".join((REPO / name).read_text(encoding="utf-8").split())
+                   for name in ("README.md", "docs/TECHNICAL_SUMMARY.md"))
 
 rebuilds = pd.read_csv(REPO / "results_full/measure_a/pairwise_match_per_patient.csv")
 repeats = pd.read_csv(REPO / "results_full/measure_b/b_alignment_free_totals_26.csv")
 overlap = pd.read_csv(REPO / "results_full/measure_b/b_branch_overlap_26.csv")
+gates = pd.read_csv(REPO / "results_full/measure_b/b_registration_gates_26.csv")
 simulated = pd.read_csv(REPO / "results_full/measure_c/synth_vs_real_per_patient.csv")
 
 REPAIRED = {"RIDER-2357766186", "RIDER-5195703382", "RIDER-9762593735"}
@@ -106,3 +108,36 @@ def test_dividing_by_lung_volume():
     says(f"only brings length down to {repeatability(repeats, divide_by=size):.0f}%")
     volume = dict(one="lumen1_ml", two="lumen2_ml")
     says(f"it drops from {repeatability(repeats, **volume):.0f}% to {repeatability(repeats, **volume, divide_by=whole):.0f}%")
+
+
+def test_summary_rebuilds():
+    slices, soft = against_thin("2.5_LUNG"), against_thin("1.25_STANDARD")
+    lost, change = slices.signed_loss_pct, soft.sym_diff_pct
+    says(f"{lost.median():.1f}% of the length lost (middle half {lost.quantile(.25):.1f} to {lost.quantile(.75):.1f}%, "
+         f"range {lost.min():.1f} to {lost.max():.1f}%). {slices['bin_<2.5_all_sym'].median():.1%} of small branches match", SUMMARY)
+    says(f"{change.median():.2f}% difference (range {change.min():.1f} to {change.max():.1f}%). "
+         f"{soft['bin_<2.5_all_sym'].median():.1%} match", SUMMARY)
+
+
+def test_summary_repeat_scans():
+    ours = gates[(gates.cohort == "unseen23") & (gates.stratum == "B_temiz")]
+    match = overlap.set_index("patient").loc[ours.patient, "sym_bin_<2.0_all"]
+    passed = ours.both_gates_ok.values
+    says(f"{passed.sum()} people pass the alignment check, and {match[passed].median():.1%} of their small branches match", SUMMARY)
+    says(f"{ours.gate_cen_ok.sum()} of {len(ours)} people passed the airway part and {ours.gate_per_ok.sum()} passed the vessel part, "
+         f"but only {passed.sum()} passed both. In the {(~passed).sum()} who failed, {match[~passed].median():.1%} of small branches still matched", SUMMARY)
+
+
+def test_summary_simulation():
+    for mm in (2.5, 5.0):
+        rows = simulated[simulated.thickness_mm == mm]
+        worst = (rows.loss_synth_pct - rows.loss_real_pct).abs().max()
+        says(f"{rows.loss_synth_pct.median():.1f}% simulated, {rows.loss_real_pct.median():.1f}% real. Worst person {worst:.1f} points off", SUMMARY)
+
+
+def test_summary_pilot_grids():
+    pilot = pd.read_csv(REPO / "results_pilot/control_common_grid/control_vs_old_acq1.csv")
+    pilot = pilot[pilot.pair == "1.25_LUNG__vs__2.5_LUNG"].sort_values("patient")
+    shared, old = ("{:.1f}, {:.1f} and {:.1f}%".format(*pilot[pilot.arm == arm].signed_loss_pct)
+                   for arm in ("Control-Direct", "Old-Path"))
+    says(f"{shared} on the shared grid, and {old} the old way", SUMMARY)
