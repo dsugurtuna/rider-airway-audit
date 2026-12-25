@@ -14,9 +14,10 @@ abstract: >-
   An open AI airway model (TotalSegmentator, nnU-Net) was run on 26 people
   from RIDER Lung CT, each scanned twice on the same day and rebuilt at three
   slice thicknesses and two kernels (312 scans), under a protocol locked in
-  advance. Thicker slices hide about a quarter of the airway tree, airway
-  volume hardly changes, the kernel barely matters, and breath depth drives
-  most of the change between repeat scans.
+  advance. Slices of 2.5 mm hide about a quarter of the airway tree and slices
+  of 5 mm about three quarters. At 2.5 mm airway volume hardly changes, the
+  kernel barely matters, and breath depth drives most of the change between
+  repeat scans.
 keywords:
   - chest CT
   - airway segmentation
