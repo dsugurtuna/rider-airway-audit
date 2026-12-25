@@ -7,7 +7,7 @@ Scan the same person twice on the same day. Does an AI model trace the same airw
 
 I tested this on 26 people from a public lung CT collection. Each person was scanned twice, about eight minutes apart. Each scan was rebuilt six ways: three slice thicknesses (1.25, 2.5 and 5 mm) and two image filters, one sharp and one soft. That makes 312 scans. I ran the same public airway model on every one of them and measured how much airway it found inside the lungs.
 
-The short answer: thick slices hide about a quarter of the tree, and breathing moves a good part of what is left.
+The short answer: 2.5 mm slices hide about a quarter of the tree, 5 mm slices hide about three quarters, and breathing moves a good part of what is left.
 
 Want it all on one page? The [technical summary](docs/TECHNICAL_SUMMARY.md) has the data, the rules, what changed on the way and the outcome.
 
@@ -21,7 +21,7 @@ Going from 1.25 mm to 2.5 mm slices, the model found 26% less airway inside the 
 
 ### 2. Airway volume won't warn you
 
-Over the same step to 2.5 mm, airway volume fell by only 2.5%. The big airways hold most of the volume, and they are still there. The loss sits in the small branches. So a volume number can look fine while the tree is shrinking.
+Over the same step to 2.5 mm, airway volume fell by only 2.5%. The big airways hold most of the volume, and they are still there. The loss sits in the small branches. So a volume number can look fine while the tree is shrinking. At 5 mm the volume falls too, by 20%, but by then most of the length is gone.
 
 ![Volume barely moves while length falls](figures/fig2_volume_vs_length.png)
 
@@ -31,7 +31,7 @@ Of the small branches (under 2.5 mm wide) that the model found on 2.5 mm slices,
 
 ### 4. The image filter barely matters
 
-Switching between the sharp and the soft filter changed the airway length by a median of 2.4%. About 97% of the small branches matched.
+Switching between the sharp and the soft filter changed the airway length by a median of 2.4%. About 97% of the small branches matched. I could compare the filters fairly in 8 people, whose two versions covered the same area. Eight people is a small check.
 
 ### 5. Breathing matters more than you would think
 
@@ -51,7 +51,7 @@ Put side by side, the causes look like this:
 
 ## The verdict, by my own rules
 
-I wrote down every rule and threshold before I downloaded the scans for this study, and locked the files with hashes. Nothing was tuned after seeing the results.
+I wrote down the rules and thresholds before I downloaded the scans for this study, and locked the files with hashes. After the three pilot people I made three changes. Each one was written and hashed before the step it covers, and no threshold moved. The [technical summary](docs/TECHNICAL_SUMMARY.md#three-changes-and-why) lists them.
 
 Two honest notes. The lock lives in this repo's history, and the repo only went public on 18 December, after the analysis. So this is a locked protocol, not a public pre-registration. And I had measured five of these 26 people once before, in an earlier pilot that I withdrew. Its code is in [delta-read](https://github.com/dsugurtuna/delta-read).
 
@@ -105,6 +105,7 @@ Two details for anyone who works with CT:
 - One hospital, lung cancer patients, one scanner maker, one AI model, 26 people.
 - The scan times come from de-identified file headers. "About eight minutes apart" is what the headers say (5 to 14 minutes).
 - Turning up again in a second scan means consistent, not correct. Nobody traced these trees by hand.
+- This is research, not clinical advice. Do not use it for a patient.
 
 ## What's in here
 
