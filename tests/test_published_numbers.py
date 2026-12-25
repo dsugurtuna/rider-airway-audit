@@ -49,6 +49,8 @@ def test_thicker_slices_hide_airway():
 def test_volume_barely_moves():
     lost = against_thin("2.5_LUNG", same_area=False).vol_signed_loss_pct.median()
     says(f"airway volume fell by only {lost:.1f}%")
+    at_5 = against_thin("5.0_LUNG", same_area=False).vol_signed_loss_pct.median()
+    says(f"At 5 mm the volume falls too, by {at_5:.0f}%")
 
 
 def test_thick_slices_lose_branches():
