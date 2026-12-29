@@ -11,6 +11,8 @@ The short answer: 2.5 mm slices hide about a quarter of the tree, 5 mm slices hi
 
 Want it all on one page? The [technical summary](docs/TECHNICAL_SUMMARY.md) has the data, the rules, what changed on the way and the outcome.
 
+There is also a paper: [Slice Thickness and Breath Depth Drive Deep-Learning Airway Tree Measurements on Same-Day Repeat Chest CT](https://doi.org/10.20944/preprints202612.2954.v1). It's a preprint, so nobody has peer reviewed it yet.
+
 ![The same airway tree at three slice thicknesses](figures/fig1_three_trees.png)
 
 ## What I found
@@ -179,6 +181,6 @@ Then run the scripts one by one, for example `python code/download_pilot.py`. I 
 - Skeleton Recall loss: Kirchhoff Y, et al. ECCV 2024. [arXiv:2404.03010](https://arxiv.org/abs/2404.03010)
 - Thillai M, et al. American Journal of Respiratory and Critical Care Medicine, 2024. [doi:10.1164/rccm.202311-2185OC](https://doi.org/10.1164/rccm.202311-2185OC)
 
-To cite this work, use the Zenodo archive: [doi:10.5281/zenodo.25367789](https://doi.org/10.5281/zenodo.25367789). GitHub's "Cite this repository" button gives the same details.
+To cite this work, please use the paper: Tuna U. *Slice Thickness and Breath Depth Drive Deep-Learning Airway Tree Measurements on Same-Day Repeat Chest CT*. Preprints.org, 2026. [doi:10.20944/preprints202612.2954.v1](https://doi.org/10.20944/preprints202612.2954.v1). GitHub's "Cite this repository" button gives the same details. The code and tables are archived on Zenodo: [doi:10.5281/zenodo.25367789](https://doi.org/10.5281/zenodo.25367789).
 
 The code is MIT licensed. The result tables come from RIDER Lung CT (CC BY 4.0), so please credit the collection if you use them. No scan images are stored here.
